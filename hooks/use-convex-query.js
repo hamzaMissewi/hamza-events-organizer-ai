@@ -4,8 +4,8 @@ import { toast } from "sonner";
 
 export const useConvexQuery = (query, ...args) => {
   const result = useQuery(query, ...args);
-  const [data, setData] = useState(undefined);
-  const [isLoading, setIsLoading] = useState(true);
+  const [data, setData] = useState(result === undefined ? undefined : result);
+  const [isLoading, setIsLoading] = useState(result === undefined);
   const [error, setError] = useState(null);
 
   // Use effect to handle the state changes based on the query result

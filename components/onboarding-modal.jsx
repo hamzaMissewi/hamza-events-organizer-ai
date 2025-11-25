@@ -32,25 +32,26 @@ export default function OnboardingModal({ isOpen, onClose, onComplete }) {
   const [location, setLocation] = useState({
     state: "",
     city: "",
-    country: "India",
+    country: "Tunisia",
   });
 
   const { mutate: completeOnboarding, isLoading } = useConvexMutation(
     api.users.completeOnboarding
   );
 
-  // Get Indian states
-  const indianStates = useMemo(() => {
-    return State.getStatesOfCountry("IN");
+  // const [country,setCountry]=useState("TN");
+
+  const tunisiaState = useMemo(() => {
+    return State.getStatesOfCountry("TN");
   }, []);
 
   // Get cities based on selected state
   const cities = useMemo(() => {
     if (!location.state) return [];
-    const selectedState = indianStates.find((s) => s.name === location.state);
+    const selectedState = tunisiaState.find((s) => s.name === location.state);
     if (!selectedState) return [];
-    return City.getCitiesOfState("IN", selectedState.isoCode);
-  }, [location.state, indianStates]);
+    return City.getCitiesOfState("TN", selectedState.isoCode);
+  }, [location.state, tunisiaState]);
 
   const toggleInterest = (categoryId) => {
     setSelectedInterests((prev) =>
@@ -161,6 +162,28 @@ export default function OnboardingModal({ isOpen, onClose, onComplete }) {
             </div>
           )}
 
+          {/* TODO select country */}
+          {/* <div className="space-y-2">
+            <Label htmlFor="country">Country</Label>
+            <Select
+              value={location.country}
+              onValueChange={(value) => {
+                setLocation({ ...location, country: value, city: "" });
+              }}
+            >
+              <SelectTrigger id="country" className="h-11 w-full">
+                <SelectValue placeholder="Select country" />
+              </SelectTrigger>
+              <SelectContent>
+                {country.map((country) => (
+                  <SelectItem key={state.isoCode} value={state.name}>
+                    {state.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div> */}
+
           {/* Step 2: Location */}
           {step === 2 && (
             <div className="space-y-6">
@@ -177,7 +200,7 @@ export default function OnboardingModal({ isOpen, onClose, onComplete }) {
                       <SelectValue placeholder="Select state" />
                     </SelectTrigger>
                     <SelectContent>
-                      {indianStates.map((state) => (
+                      {tunisiaState.map((state) => (
                         <SelectItem key={state.isoCode} value={state.name}>
                           {state.name}
                         </SelectItem>

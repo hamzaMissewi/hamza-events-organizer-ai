@@ -10,19 +10,13 @@ export default function LandingPage() {
       <section className="pb-16 relative overflow-hidden">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
           {/* Left content */}
-          <div className="text-center sm:text-left">
-            <div className="mb-6">
-              <span className="text-gray-500 font-light tracking-wide">
-                spott<span className="text-purple-400">*</span>
-              </span>
-            </div>
-
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6 leading-[0.95] tracking-tight">
+          <div className="text-center sm:text-left mt-5">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6 leading-[0.95] tracking-wide">
               Discover &<br />
               create amazing
               <br />
               <span className="bg-linear-to-r from-blue-400 via-purple-400 to-orange-400 bg-clip-text text-transparent">
-                events.
+                events *
               </span>
             </h1>
 
@@ -41,8 +35,10 @@ export default function LandingPage() {
           {/* Right - 3D Phone Mockup */}
           <div className="relative block">
             <Image
-              src="/hero.png"
+              // src="/hero.png"
               // src="/hero.gif"
+              // src="/ai-hero.png"
+              src="/3d-react.png"
               alt="react meetup"
               width={700}
               height={700}

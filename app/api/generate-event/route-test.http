@@ -1,0 +1,29 @@
+### Test POST request to generate-event API
+POST http://localhost:3001/api/generate-event HTTP/1.1
+Content-Type: application/json
+
+{
+    "prompt": "A music festival featuring local bands and international acts"
+}
+
+### Test with different prompt
+POST http://localhost:3001/api/generate-event
+Content-Type: application/json
+
+{
+    "prompt": "Tech conference on AI and machine learning workshops"
+}
+
+### Test with empty prompt (should return error)
+POST http://localhost:3001/api/generate-event
+Content-Type: application/json
+
+{
+    "prompt": ""
+}
+
+### Test with missing prompt (should return error)
+POST http://localhost:3001/api/generate-event
+Content-Type: application/json
+
+{}

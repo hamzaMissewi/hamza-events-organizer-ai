@@ -7,12 +7,30 @@ const isProtectedRoute = createRouteMatcher([
   "/my-tickets(.*)",
 ]);
 
+const publicRoutes = createRouteMatcher([
+  "/",
+  "/events",
+  "/events/(.*)",
+  "/api/webhooks/(.*)",
+  "/sign-in",
+  "/sign-up",
+]);
+
 export default clerkMiddleware(async (auth, req) => {
   const { userId } = await auth();
 
   if (!userId && isProtectedRoute(req)) {
     const { redirectToSignIn } = await auth();
     return redirectToSignIn();
+  }
+
+  // new
+  if (auth.error) {
+    console.error("Clerk auth error:", auth.error);
+    // For development, continue without auth
+    if (process.env.NODE_ENV === "development") {
+      return NextResponse.next();
+    }
   }
 
   return NextResponse.next();

@@ -3,7 +3,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { notFound } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { format } from "date-fns";
 import {
@@ -45,6 +45,7 @@ export default function EventDetailPage() {
   const router = useRouter();
   const { user } = useUser();
   const [showRegisterModal, setShowRegisterModal] = useState(false);
+  const [isEventPast, setIsEventPast] = useState(false);
 
   // Fetch event details
   const { data: event, isLoading } = useConvexQuery(api.events.getEventBySlug, {
@@ -56,6 +57,12 @@ export default function EventDetailPage() {
     api.registrations.checkRegistration,
     event?._id ? { eventId: event._id } : "skip"
   );
+
+  useEffect(() => {
+    if (event?.endDate) {
+      setIsEventPast(event.endDate < Date.now());
+    }
+  }, [event?.endDate]);
 
   const handleShare = async () => {
     const url = window.location.href;
@@ -97,13 +104,13 @@ export default function EventDetailPage() {
   }
 
   const isEventFull = event.registrationCount >= event.capacity;
-  const isEventPast = event.endDate < Date.now();
   const isOrganizer = user?.id === event.organizerId;
 
   return (
     <div
       style={{
-        backgroundColor: event.themeColor || "#1e3a8a",
+        // backgroundColor: event.themeColor, // || "#1e3a8a",
+        backgroundColor: "#1e3a8a",
       }}
       className="min-h-screen py-8 -mt-6 md:-mt-16 lg:-mx-5"
     >
@@ -248,7 +255,7 @@ export default function EventDetailPage() {
                   <p className="text-3xl font-bold">
                     {event.ticketType === "free"
                       ? "Free"
-                      : `₹${event.ticketPrice}`}
+                      : `$${event.ticketPrice}`}
                   </p>
                   {event.ticketType === "paid" && (
                     <p className="text-xs text-muted-foreground mt-1">

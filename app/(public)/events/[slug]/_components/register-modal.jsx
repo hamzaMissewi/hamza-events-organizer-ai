@@ -112,7 +112,7 @@ export default function RegisterModal({ event, isOpen, onClose }) {
                 "Free Event"
               ) : (
                 <span>
-                  Price: ₹{event.ticketPrice}{" "}
+                  Price: ${event.ticketPrice}{" "}
                   <span className="text-xs">(Pay at venue)</span>
                 </span>
               )}
@@ -129,6 +129,7 @@ export default function RegisterModal({ event, isOpen, onClose }) {
               onChange={(e) => setName(e.target.value)}
               placeholder="John Doe"
               required
+              // suppressHydrationWarning
             />
           </div>
 
@@ -142,6 +143,7 @@ export default function RegisterModal({ event, isOpen, onClose }) {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="john@example.com"
               required
+              // suppressHydrationWarning
             />
           </div>
 

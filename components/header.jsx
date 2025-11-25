@@ -1,19 +1,24 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import { Building, Crown, Plus, Sparkles, Ticket } from "lucide-react";
-import { SignInButton, useAuth, UserButton, useUser } from "@clerk/nextjs";
-import { Authenticated, Unauthenticated } from "convex/react";
-import { BarLoader } from "react-spinners";
-import { useStoreUser } from "@/hooks/use-store-user";
+import { Button } from "@/components/ui/button";
 import { useOnboarding } from "@/hooks/use-onboarding";
+import { useStoreUser } from "@/hooks/use-store-user";
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  useAuth,
+  UserButton,
+} from "@clerk/nextjs";
+import { Building, Crown, Plus, Ticket } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { BarLoader } from "react-spinners";
 import OnboardingModal from "./onboarding-modal";
 import SearchLocationBar from "./search-location-bar";
-import { Button } from "@/components/ui/button";
-import Image from "next/image";
-import UpgradeModal from "./upgrade-modal";
 import { Badge } from "./ui/badge";
+import UpgradeModal from "./upgrade-modal";
 
 export default function Header() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
@@ -24,15 +29,19 @@ export default function Header() {
 
   const { has } = useAuth();
   const hasPro = has?.({ plan: "pro" });
+  const { user } = useAuth();
+  console.log("user", user);
 
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 bg-background/80 backdrop-blur-xl z-20 border-b">
+        {/* <div className="px-6 py-4 flex items-center justify-between"> */}
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <Image
-              src="/spott.png"
+              // src="/spott.png"
+              src="/logo.jpg"
               alt="Spott logo"
               width={500}
               height={500}
@@ -70,9 +79,14 @@ export default function Header() {
               <Link href="/explore">Explore</Link>
             </Button>
 
-            <Authenticated>
+            <SignedIn>
               {/* Create Event Button */}
-              <Button size="sm" asChild className="flex gap-2 mr-4">
+              <Button
+                size="sm"
+                asChild
+                variant={"outline"}
+                className="flex gap-2 mr-4 text-white hover:text-white hover:bg-blue-800"
+              >
                 <Link href="/create-event">
                   <Plus className="w-4 h-4" />
                   <span className="hidden sm:inline">Create Event</span>
@@ -81,7 +95,7 @@ export default function Header() {
 
               {/* User Button */}
               <UserButton
-                afterSignOutUrl="/"
+                // afterSignOutUrl="/"
                 appearance={{
                   elements: {
                     avatarBox: "w-9 h-9",
@@ -102,13 +116,13 @@ export default function Header() {
                   <UserButton.Action label="manageAccount" />
                 </UserButton.MenuItems>
               </UserButton>
-            </Authenticated>
+            </SignedIn>
 
-            <Unauthenticated>
+            <SignedOut>
               <SignInButton mode="modal">
                 <Button size="sm">Sign In</Button>
               </SignInButton>
-            </Unauthenticated>
+            </SignedOut>
           </div>
         </div>
 

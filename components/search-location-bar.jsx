@@ -11,6 +11,9 @@ import { api } from "@/convex/_generated/api";
 import { createLocationSlug } from "@/lib/location-utils";
 import { getCategoryIcon } from "@/lib/data";
 
+// import dynamic from "next/dynamic";
+// const ClientOnlyButton = dynamic(() => import("./Button"), { ssr: false });
+
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -39,7 +42,7 @@ export default function SearchLocationBar() {
     searchQuery.trim().length >= 2 ? { query: searchQuery, limit: 5 } : "skip"
   );
 
-  const indianStates = useMemo(() => State.getStatesOfCountry("IN"), []);
+  const tunisiaState = useMemo(() => State.getStatesOfCountry("TN"), []);
 
   const [selectedState, setSelectedState] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
@@ -65,10 +68,10 @@ export default function SearchLocationBar() {
 
   const cities = useMemo(() => {
     if (!selectedState) return [];
-    const state = indianStates.find((s) => s.name === selectedState);
+    const state = tunisiaState.find((s) => s.name === selectedState);
     if (!state) return [];
-    return City.getCitiesOfState("IN", state.isoCode);
-  }, [selectedState, indianStates]);
+    return City.getCitiesOfState("TN", state.isoCode);
+  }, [selectedState, tunisiaState]);
 
   const debouncedSetQuery = useRef(
     debounce((value) => setSearchQuery(value), 300)
@@ -90,7 +93,7 @@ export default function SearchLocationBar() {
     try {
       if (currentUser?.interests && currentUser?.location) {
         await updateLocation({
-          location: { city, state, country: "India" },
+          location: { city, state, country: "Tunisia" },
           interests: currentUser.interests,
         });
       }
@@ -124,6 +127,7 @@ export default function SearchLocationBar() {
               if (searchQuery.length >= 2) setShowSearchResults(true);
             }}
             className="pl-10 w-full h-9 rounded-none rounded-l-md"
+            suppressHydrationWarning
           />
         </div>
 
@@ -191,7 +195,7 @@ export default function SearchLocationBar() {
         </SelectTrigger>
         <SelectContent>
           {/* <SelectItem value="">State</SelectItem> */}
-          {indianStates.map((state) => (
+          {tunisiaState.map((state) => (
             <SelectItem key={state.isoCode} value={state.name}>
               {state.name}
             </SelectItem>

@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/purity */
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import { Calendar, MapPin, Loader2, Ticket } from "lucide-react";
@@ -24,6 +24,7 @@ import EventCard from "@/components/event-card";
 export default function MyTicketsPage() {
   const router = useRouter();
   const [selectedTicket, setSelectedTicket] = useState(null);
+  const [now, setNow] = useState(() => Date.now());
 
   const { data: registrations, isLoading } = useConvexQuery(
     api.registrations.getMyRegistrations
@@ -44,16 +45,6 @@ export default function MyTicketsPage() {
     }
   };
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
-      </div>
-    );
-  }
-
-  const now = Date.now();
-
   const upcomingTickets = registrations?.filter(
     (reg) =>
       reg.event && reg.event.startDate >= now && reg.status === "confirmed"
@@ -62,6 +53,14 @@ export default function MyTicketsPage() {
     (reg) =>
       reg.event && (reg.event.startDate < now || reg.status === "cancelled")
   );
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen pb-20 px-4">

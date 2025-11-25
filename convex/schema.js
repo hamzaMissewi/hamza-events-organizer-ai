@@ -76,6 +76,7 @@ export default defineSchema({
     .index("by_category", ["category"])
     .index("by_start_date", ["startDate"])
     .index("by_slug", ["slug"])
+    .index("by_title", ["title"])
     .searchIndex("search_title", { searchField: "title" }),
 
   // Registrations/Tickets

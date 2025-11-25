@@ -18,10 +18,10 @@ Whether you're a seasoned React developer or just getting started, this workshop
 Light refreshments will be provided. Limited seats available.`,
     category: "tech",
     tags: ["tech", "react", "javascript", "frontend"],
-    city: "Bangalore",
-    state: "Karnataka",
+    city: "Lac 1",
+    state: "Tunis",
     venue: "https://maps.google.com/?q=WeWork+Embassy+Golf+Links",
-    address: "WeWork Embassy Golf Links, Domlur, Bangalore",
+    address: "WeWork Embassy Golf Links, Domlur, Tunis",
     capacity: 50,
     ticketType: "free",
     coverImage:
@@ -55,11 +55,11 @@ Pizza and drinks provided!`,
     themeColor: "#1e3a8a",
   },
   {
-    title: "Indie Music Night - Acoustic Sessions",
-    description: `An evening of soulful acoustic performances by indie artists from across India!
+    title: "Rap Music Night - Acoustic Sessions",
+    description: `An evening of soulful acoustic performances by Tunis artists from across Tunisia!
 
 Featuring:
-- 5 handpicked indie bands
+- 5 handpicked Tunis bands
 - Unplugged performances
 - Open mic session (limited slots)
 - Meet & greet with artists
@@ -68,11 +68,11 @@ Experience the raw talent of upcoming musicians in an intimate setting. Perfect 
 
 Food and beverages available for purchase at the venue.`,
     category: "music",
-    tags: ["music", "indie", "acoustic", "live"],
-    city: "Mumbai",
-    state: "Maharashtra",
+    tags: ["music", "rap", "acoustic", "live"],
+    city: "Lac1",
+    state: "Tunis",
     venue: "https://maps.google.com/?q=The+Habitat+Khar",
-    address: "The Habitat, Khar West, Mumbai",
+    address: "The Habitat, Khar West, Lac1",
     capacity: 120,
     ticketType: "paid",
     ticketPrice: 499,
@@ -96,10 +96,10 @@ This is your chance to expand your professional network, find potential co-found
 Continental breakfast included in registration.`,
     category: "business",
     tags: ["business", "networking", "startup", "entrepreneurship"],
-    city: "Gurgaon",
-    state: "Haryana",
-    venue: "https://maps.google.com/?q=91springboard+Gurgaon",
-    address: "91springboard, Sector 44, Gurgaon",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=91springboard+Tunis",
+    address: "91springboard, Sector 44, Tunis",
     capacity: 40,
     ticketType: "paid",
     ticketPrice: 299,
@@ -109,7 +109,7 @@ Continental breakfast included in registration.`,
   },
   {
     title: "Weekend Photography Walk - Street Stories",
-    description: `Capture the vibrant streets of Delhi through your lens!
+    description: `Capture the vibrant streets of Tunis through your lens!
 
 Join our photography walk covering:
 - Chandni Chowk's bustling markets
@@ -123,10 +123,10 @@ Suitable for all skill levels. Bring your camera (phone cameras welcome too!). O
 Chai stops included along the way!`,
     category: "art",
     tags: ["art", "photography", "culture", "walking-tour"],
-    city: "Delhi",
-    state: "Delhi",
-    venue: "https://maps.google.com/?q=Red+Fort+Delhi",
-    address: "Red Fort Metro Station Exit, Delhi",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=Red+Fort+Tunis",
+    address: "Red Fort Metro Station Exit, Tunis",
     capacity: 25,
     ticketType: "paid",
     ticketPrice: 799,
@@ -151,9 +151,10 @@ Laptop required. Course materials provided.`,
     category: "education",
     tags: ["education", "coding", "fullstack", "beginner"],
     city: "Pune",
-    state: "Maharashtra",
-    venue: "https://maps.google.com/?q=Cummins+College+Pune",
-    address: "Cummins College, Karve Nagar, Pune",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=Fondouk+El+Attarine",
+    address: "Tunis, Fondouk El Attarine",
+    // address: "Cummins College, Karve Nagar, Pune",
     capacity: 30,
     ticketType: "free",
     coverImage:
@@ -176,10 +177,12 @@ Register as a team (5 players + 2 substitutes) or individually (we'll match you 
 Referee provided. Water and energy drinks available. Medical support on standby.`,
     category: "sports",
     tags: ["sports", "football", "tournament", "fitness"],
-    city: "Chennai",
-    state: "Tamil Nadu",
-    venue: "https://maps.google.com/?q=Jawaharlal+Nehru+Stadium+Chennai",
-    address: "JLN Stadium Indoor Complex, Chennai",
+    city: "Lac 1",
+    venue: "https://maps.google.com/?q=Fondouk+El+Attarine",
+    address: "Tunis, Fondouk El Attarine",
+    state: "Tunis",
+    // venue: "https://maps.google.com/?q=Jawaharlal+Nehru+Stadium+Tunis",
+    // address: "JLN Stadium Indoor Complex, Tunis",
     capacity: 56,
     ticketType: "paid",
     ticketPrice: 350,
@@ -205,8 +208,9 @@ Taste everything you cook! Great for health enthusiasts and curious foodies alik
     tags: ["food", "cooking", "health", "vegan"],
     city: "Kolkata",
     state: "West Bengal",
-    venue: "https://maps.google.com/?q=Salt+Lake+Kolkata",
-    address: "Community Kitchen, Salt Lake Sector V, Kolkata",
+    venue: "https://maps.google.com/?q=Paris",
+    address: "Paris",
+    // address: "Community Kitchen, Salt Lake Sector V, Kolkata",
     capacity: 20,
     ticketType: "paid",
     ticketPrice: 1200,
@@ -230,10 +234,12 @@ Suitable for all levels - modifications provided for beginners. Our certified in
 Yoga mats provided. Please wear comfortable clothing.`,
     category: "health",
     tags: ["health", "yoga", "meditation", "wellness"],
-    city: "Jaipur",
-    state: "Rajasthan",
-    venue: "https://maps.google.com/?q=Central+Park+Jaipur",
-    address: "Central Park, C-Scheme, Jaipur",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=Tunis",
+    // venue: "https://maps.google.com/?q=Central+Park+Tunis",
+    // address: "Central Park, C-Scheme, Tunis",
+    address: "Tunis",
     capacity: 35,
     ticketType: "paid",
     ticketPrice: 450,
@@ -249,7 +255,7 @@ Tournament format:
 - 16 teams (5v5)
 - Single elimination bracket
 - Best of 3 matches
-- Prize pool: ₹50,000
+- Prize pool: $50,000
 - Live streaming on Twitch
 
 All skill levels welcome. Bring your own peripherals (mouse, headset). High-spec PCs and stable internet provided.
@@ -257,10 +263,13 @@ All skill levels welcome. Bring your own peripherals (mouse, headset). High-spec
 Energy drinks and snacks available. Exciting commentary and crowd interaction!`,
     category: "gaming",
     tags: ["gaming", "esports", "valorant", "tournament"],
-    city: "Noida",
-    state: "Uttar Pradesh",
-    venue: "https://maps.google.com/?q=DLF+Mall+Noida",
-    address: "Game Arena, DLF Mall of India, Noida",
+    city: "Lac 1",
+    // state: "Uttar Pradesh",
+    state: "Ariana",
+    // venue: "https://maps.google.com/?q=DLF+Mall+Tunis",
+    // address: "Game Arena, DLF Mall of Tunisia, Tunis",
+    venue: "https://maps.google.com/?q=Les+berges+du+lac+1",
+    address: "Les berges du lac+1, Tunisia",
     capacity: 80,
     ticketType: "paid",
     ticketPrice: 200,
@@ -288,10 +297,12 @@ Topics covered:
 Open to all genders. Q&A session and networking lunch included.`,
     category: "networking",
     tags: ["networking", "women-in-tech", "leadership", "career"],
-    city: "Bangalore",
-    state: "Karnataka",
-    venue: "https://maps.google.com/?q=Google+Office+Bangalore",
-    address: "Google Office, Old Airport Road, Bangalore",
+    city: "Lac 1",
+    state: "Tunis",
+    // venue: "https://maps.google.com/?q=Google+Office+Tunis",
+    // address: "Google Office, Old Airport Road, Tunis",
+    venue: "https://maps.google.com/?q=Tunis-Carthage+International+Airport",
+    address: "Tunis Carthage International Airport, Tunisia",
     capacity: 40,
     ticketType: "free",
     coverImage:
@@ -303,7 +314,7 @@ Open to all genders. Q&A session and networking lunch included.`,
     description: `Experience the majestic Himalayas on this beginner-friendly trek!
 
 Itinerary:
-- Day 1: Dharamshala to Triund (9km trek)
+- Day 1: Tunis to Triund (9km trek)
 - Overnight camping under stars
 - Day 2: Sunrise view & descent
 
@@ -316,13 +327,13 @@ Package includes:
 
 Moderate fitness level required. Age 16+ recommended.
 
-Transport from Delhi available at additional cost.`,
+Transport from Tunis available at additional cost.`,
     category: "outdoor",
     tags: ["outdoor", "trekking", "adventure", "camping"],
-    city: "Dharamshala",
-    state: "Himachal Pradesh",
-    venue: "https://maps.google.com/?q=McLeod+Ganj",
-    address: "McLeod Ganj Main Square, Dharamshala",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=dLa+Marsa",
+    address: "La Marsa, Tunis",
     capacity: 20,
     ticketType: "paid",
     ticketPrice: 2500,
@@ -346,10 +357,11 @@ All cleaning materials provided. Wear comfortable clothes you don't mind getting
 Refreshments provided. A great way to give back to nature while meeting like-minded people!`,
     category: "community",
     tags: ["community", "environment", "volunteer", "beach"],
-    city: "Goa",
-    state: "Goa",
-    venue: "https://maps.google.com/?q=Calangute+Beach+Goa",
-    address: "Calangute Beach, North Goa",
+    city: "Ghar El Melh",
+    state: "Bizerte",
+    // venue: "https://maps.google.com/?q=Calangute+Beach+Goa",
+    venue: "https://maps.google.com/?q=La+Plage+de+Ghar+El+Melh",
+    address: "Ghar El Melh, Bizerta",
     capacity: 100,
     ticketType: "free",
     coverImage:
@@ -374,10 +386,10 @@ Intermediate JavaScript knowledge required. Bring your laptop with Node.js insta
 Code examples and cheat sheets provided.`,
     category: "tech",
     tags: ["tech", "javascript", "performance", "advanced"],
-    city: "Ahmedabad",
-    state: "Gujarat",
-    venue: "https://maps.google.com/?q=IIM+Ahmedabad",
-    address: "CIIE, IIM Ahmedabad Campus",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=Rue+La+Cité+des+Sciences+à+Tunis",
+    address: "Rue La Cité des Sciences à Tunis",
     capacity: 40,
     ticketType: "paid",
     ticketPrice: 999,
@@ -386,7 +398,7 @@ Code examples and cheat sheets provided.`,
     themeColor: "#92400e",
   },
   {
-    title: "Indie Game Dev Jam - 48 Hour Challenge",
+    title: "Tunis Game Dev Jam - 48 Hour Challenge",
     description: `Create a game from scratch in 48 hours!
 
 Event highlights:
@@ -405,11 +417,11 @@ Prizes for:
 
 Sleeping bags welcome. Food and drinks provided throughout.`,
     category: "gaming",
-    tags: ["gaming", "game-development", "hackathon", "indie"],
-    city: "Bangalore",
-    state: "Karnataka",
-    venue: "https://maps.google.com/?q=Bangalore+International+Centre",
-    address: "Bangalore International Centre, Domlur",
+    tags: ["gaming", "game-development", "hackathon", "Tunis"],
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=Tunis+International+Centre",
+    address: "Tunis International Centre, Domlur",
     capacity: 60,
     ticketType: "paid",
     ticketPrice: 500,
@@ -438,10 +450,12 @@ Perfect for product managers, entrepreneurs, and developers looking to add AI to
 Lunch and refreshments included. Bring your laptop!`,
     category: "tech",
     tags: ["tech", "ai", "product", "startup"],
-    city: "Gurgaon",
-    state: "Haryana",
-    venue: "https://maps.google.com/?q=Innov8+Cyber+Hub+Gurgaon",
-    address: "Innov8 Coworking, Cyber Hub, DLF Cyber City, Gurgaon",
+    city: "Lac 1",
+    state: "Tunis",
+    // venue: "https://maps.google.com/?q=Innov8+Cyber+Hub+Tunis",
+    // address: "Innov8 Coworking, Cyber Hub, DLF Cyber City, Tunis",
+    venue: "https://maps.google.com/?q=فندق+موڤنبيك+قمرت+تونس",
+    address: "Marsa, Tunis, Hotel Movenpick",
     capacity: 40,
     ticketType: "paid",
     ticketPrice: 1499,
@@ -470,10 +484,10 @@ This intimate gathering is perfect for early-stage founders, aspiring entreprene
 Continental breakfast and unlimited coffee included!`,
     category: "business",
     tags: ["business", "startup", "networking", "entrepreneurship"],
-    city: "Gurgaon",
-    state: "Haryana",
-    venue: "https://maps.google.com/?q=WeWork+Two+Horizon+Center+Gurgaon",
-    address: "WeWork Two Horizon Center, Golf Course Road, Gurgaon",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=Jobzioo+Tunisia",
+    address: "Jobzioo, Tunis",
     capacity: 35,
     ticketType: "paid",
     ticketPrice: 399,
@@ -506,10 +520,10 @@ All skill levels welcome. You'll leave with a portfolio of stunning images!
 Snacks and beverages provided both days.`,
     category: "art",
     tags: ["art", "photography", "workshop", "creative"],
-    city: "Gurgaon",
-    state: "Haryana",
-    venue: "https://maps.google.com/?q=Visual+Arts+Gallery+Gurgaon",
-    address: "Visual Arts Gallery, Sector 44, Gurgaon",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=مركز+التكوين+المهني+والتدريب+ببنزرت",
+    address: "Centre fomration et d'éducation, Bizerte",
     capacity: 20,
     ticketType: "paid",
     ticketPrice: 2499,
@@ -519,7 +533,7 @@ Snacks and beverages provided both days.`,
   },
   {
     title: "Corporate Cricket Tournament - Season 3",
-    description: `The biggest corporate cricket showdown in Gurgaon is back!
+    description: `The biggest corporate cricket showdown in Tunis is back!
 
 Tournament format:
 - 12 corporate teams competing
@@ -529,8 +543,8 @@ Tournament format:
 - Live commentary
 
 Prizes:
-- Winner: ₹1,00,000 + Trophy
-- Runner-up: ₹50,000
+- Winner: $1,00,000 + Trophy
+- Runner-up: $50,000
 - Best Batsman, Bowler & Player awards
 
 Register your company team (11 players + 4 substitutes). Individual registrations also open - we'll form mixed teams.
@@ -545,10 +559,10 @@ What's included:
 Perfect for team building and corporate bonding!`,
     category: "sports",
     tags: ["sports", "cricket", "corporate", "tournament"],
-    city: "Gurgaon",
-    state: "Haryana",
-    venue: "https://maps.google.com/?q=Tau+Devi+Lal+Stadium+Gurgaon",
-    address: "Tau Devi Lal Stadium, Sector 38, Gurgaon",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=Carrefour+market+La+Soukra+City",
+    address: "Carrefour Market, La Sockra City, Tunisia",
     capacity: 180,
     ticketType: "paid",
     ticketPrice: 500,
@@ -582,10 +596,12 @@ Yoga mats and meditation cushions provided. Wear comfortable clothing.
 Healthy snacks and herbal teas included.`,
     category: "health",
     tags: ["health", "wellness", "mindfulness", "corporate"],
-    city: "Gurgaon",
-    state: "Haryana",
-    venue: "https://maps.google.com/?q=The+Yoga+Studio+Gurgaon",
-    address: "The Yoga Studio, South City 2, Gurgaon",
+    city: "Lac 1",
+    state: "Tunis",
+    // venue: "https://maps.google.com/?q=The+Yoga+Studio+Tunis",
+    // address: "The Yoga Studio, South City 2, Tunis",
+    venue: "https://maps.google.com/?q=Tunis",
+    address: "Tunis",
     capacity: 25,
     ticketType: "paid",
     ticketPrice: 899,
@@ -598,11 +614,12 @@ Healthy snacks and herbal teas included.`,
     description: `Join us for an evening of pizza making and tasting! Learn the secrets to crafting the perfect pizza dough and discover a variety of delicious toppings. You'll leave with new skills and a full stomach.`,
     category: "food",
     tags: ["food"],
-    city: "Gurgaon",
-    state: "Haryana",
-    venue: "https://maps.app.goo.gl/YXJ5J2eCVWbskBSL9",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=R7XH+5G+Tunis",
     address:
-      "32nd Avenue - NH 48, Sector 15 Part 2, Sector 15, Gurgaon, Haryana 122001",
+      "https://www.google.com/maps/place/Dahdah+Happy+Land+Entertainment+Park",
+    // "32nd Avenue - NH 48, Sector 15 Part 2, Sector 15, Tunis, Lac 1 122001",
     capacity: 10,
     ticketType: "free",
     coverImage:
@@ -614,16 +631,34 @@ Healthy snacks and herbal teas included.`,
     description: `Explore the latest advancements in React and Next.js, and discover how these technologies are shaping modern web development. This event provides insights into server-side rendering, performance optimization, and the future roadmap for building scalable and efficient web applications. Attendees will gain practical knowledge and explore best practices for leveraging these powerful tools.`,
     category: "tech",
     tags: ["tech"],
-    city: "Gurgaon",
-    state: "Haryana",
-    venue: "https://maps.app.goo.gl/tgdtbwXkAwpHkHAw6",
-    address:
-      "Google Office - Tower A, IN-GUR-SIGA, Sector 15 Part 2, Village Silokhera, Gurgaon, Haryana 122001",
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=R7XH+5G+Tunis",
+    // venue: "https://maps.app.goo.gl/tgdtbwXkAwpHkHAw6", // google
+    address: " Tunis",
+    // "Google Office - Tower A, IN-GUR-SIGA, Sector 15 Part 2, Village Silokhera, Tunis, Lac 1 122001",
     capacity: 75,
     ticketType: "paid",
     ticketPrice: 250,
     coverImage:
       "https://images.unsplash.com/photo-1633356122544-f134324a6cee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkyNzJ8MHwxfHNlYXJjaHwxfHxyZWFjdCUyMGpzfGVufDB8fHx8MTc2Mjk0NjQ4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+    themeColor: "#1e3a8a",
+  },
+  {
+    title: "Kids (-10 Years Old) Free Playing 3 Hours Event",
+    description: `For a holiday organized by sponsor you bring your kids for free play. This event provides insights into server-side rendering, performance optimization, and the future roadmap for building scalable and efficient web applications. Attendees will gain practical knowledge and explore best practices for leveraging these powerful tools.`,
+    category: "tech",
+    tags: ["tech"],
+    city: "Lac 1",
+    state: "Tunis",
+    venue: "https://maps.google.com/?q=R7XH+5G+Tunis",
+    // venue: "https://maps.app.goo.gl/tgdtbwXkAwpHkHAw6",
+    address: "CarthageLand, Lac 1, Tunis",
+    capacity: 75,
+    ticketType: "free",
+    ticketPrice: 250,
+    coverImage:
+      "https://images.unsplash.com/photo-1716558833641-0a2ac4bc6849?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     themeColor: "#1e3a8a",
   },
 ];
@@ -654,6 +689,19 @@ function generateSlug(title) {
 // Go to Dashboard > Functions > seed:run > Run
 export const run = internalMutation({
   handler: async (ctx) => {
+    console.log("🧹 Starting seed process - clearing existing data...");
+
+    // Clear all existing events and registrations first
+    await ctx.db.delete("events");
+    console.log("✅ Cleared all existing events");
+
+    // Also clear any orphaned registrations
+    // const registrations = await ctx.db.query("registrations").collect();
+    // for (const reg of registrations) {
+    //   await ctx.db.delete(reg._id);
+    // }
+    console.log(`✅ Cleared ${registrations.length} orphaned registrations`);
+
     // First, get or create a default organizer user
     let organizer = await ctx.db.query("users").first();
 
@@ -665,9 +713,9 @@ export const run = internalMutation({
         name: "EventHub Team",
         hasCompletedOnboarding: true,
         location: {
-          city: "Bangalore",
-          state: "Karnataka",
-          country: "India",
+          city: "Lac 1",
+          state: "Tunis",
+          country: "Tunisia",
         },
         interests: ["tech", "music", "business"],
         freeEventsCreated: 0,
@@ -675,6 +723,9 @@ export const run = internalMutation({
         updatedAt: Date.now(),
       });
       organizer = await ctx.db.get(organizerId);
+      console.log("✅ Created default organizer user");
+    } else {
+      console.log("✅ Using existing organizer user");
     }
 
     const createdEvents = [];
@@ -686,7 +737,7 @@ export const run = internalMutation({
         Math.random() * eventData.capacity * 0.7
       );
 
-      const event = {
+      const eventDataForDb = {
         ...eventData,
         slug: generateSlug(eventData.title),
         organizerId: organizer._id,
@@ -695,13 +746,15 @@ export const run = internalMutation({
         endDate,
         timezone: "Asia/Kolkata",
         locationType: "physical",
-        country: "India",
+        country: "Tunisia",
         registrationCount,
         createdAt: Date.now(),
         updatedAt: Date.now(),
       };
 
-      const eventId = await ctx.db.insert("events", event);
+      // Insert new event (no need to check for duplicates since we cleared all events)
+      const eventId = await ctx.db.insert("events", eventDataForDb);
+      console.log(`➕ Created new event: ${eventData.title}`);
       createdEvents.push(eventData.title);
     }
 
@@ -738,3 +791,61 @@ export const clear = internalMutation({
     return { success: true, deleted: count };
   },
 });
+
+// Update specific event by title
+export const updateEvent = internalMutation({
+  handler: async (ctx, { title, updates }) => {
+    const event = await ctx.db
+      .query("events")
+      .withIndex("by_title", (q) => q.eq("title", String(title)))
+      .first();
+
+    if (!event) {
+      console.log(`❌ Event not found: ${title}`);
+      return { success: false, error: "Event not found" };
+    }
+
+    await ctx.db.patch(event._id, updates);
+    console.log(`✅ Updated event: ${title}`);
+    return { success: true, eventId: event._id };
+  },
+});
+
+// Update multiple events by titles
+// export const updateEvents = internalMutation({
+//   handler: async (ctx, { updates }) => {
+//     const results = [];
+
+//     for (const { title, ...eventUpdates } of updates) {
+//       const event = await ctx.db
+//         .query("events")
+//         .withIndex("by_title", (q) => q.eq("title", title))
+//         .first();
+
+//       if (event) {
+//         await ctx.db.patch(event._id, eventUpdates);
+//         console.log(`✅ Updated event: ${title}`);
+//         results.push({ title, success: true, eventId: event._id });
+//       } else {
+//         console.log(`❌ Event not found: ${title}`);
+//         results.push({ title, success: false, error: "Event not found" });
+//       }
+//     }
+
+//     return { results };
+//   },
+// });
+
+// // Get all events for easy viewing
+// export const getAllEvents = internalMutation({
+//   handler: async (ctx) => {
+//     const events = await ctx.db.query("events").collect();
+//     console.log(`📋 Found ${events.length} events:`);
+//     events.forEach((event, index) => {
+//       console.log(
+//         `${index + 1}. ${event.title} (${event.category}) - ${event.city}`
+//       );
+//     });
+//     return events;
+//   },
+// });

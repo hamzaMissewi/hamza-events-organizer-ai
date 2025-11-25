@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/incompatible-library */
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,11 +33,17 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+// const Select = dynamic(() => import("../components/ui/select"), { ssr: false });
+
 import UnsplashImagePicker from "@/components/unsplash-image-picker";
 import AIEventCreator from "./_components/ai-event-creator";
 import UpgradeModal from "@/components/upgrade-modal";
 import { CATEGORIES } from "@/lib/data";
 import Image from "next/image";
+
+// const DEFAULT_COLOR = "#1e3a8a";
+const DEFAULT_COLOR = "#464646ff";
+// "#001d6dff";
 
 // HH:MM in 24h
 const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
@@ -46,8 +52,8 @@ const eventSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters"),
   description: z.string().min(20, "Description must be at least 20 characters"),
   category: z.string().min(1, "Please select a category"),
-  startDate: z.date({ required_error: "Start date is required" }),
-  endDate: z.date({ required_error: "End date is required" }),
+  startDate: z.date({ error: "Start date is required" }),
+  endDate: z.date({ error: "End date is required" }),
   startTime: z.string().regex(timeRegex, "Start time must be HH:MM"),
   endTime: z.string().regex(timeRegex, "End time must be HH:MM"),
   locationType: z.enum(["physical", "online"]).default("physical"),
@@ -59,7 +65,7 @@ const eventSchema = z.object({
   ticketType: z.enum(["free", "paid"]).default("free"),
   ticketPrice: z.number().optional(),
   coverImage: z.string().optional(),
-  themeColor: z.string().default("#1e3a8a"),
+  themeColor: z.string().default(DEFAULT_COLOR),
 });
 
 export default function CreateEventPage() {
@@ -67,6 +73,7 @@ export default function CreateEventPage() {
   const [showImagePicker, setShowImagePicker] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [upgradeReason, setUpgradeReason] = useState("limit"); // "limit" or "color"
+  const [autoSaveTimeout, setAutoSaveTimeout] = useState(null);
 
   // Check if user has Pro plan
   const { has } = useAuth();
@@ -77,20 +84,38 @@ export default function CreateEventPage() {
     api.events.createEvent
   );
 
+  //   isDirty - true if any form field has been modified from its default value
+  // isLoading - true while the form is loading initial data (async default values)
+  // isSubmitted - true after the form has been submitted at least once
+  // isSubmitSuccessful - true if the last submission was successful (no errors)
+  // isSubmitting - true while the form submission is in progress
+  // isValidating - true while field validation is running
+  // isValid - true if all fields pass validation (no errors)
+  // disabled - true if the entire form is disabled
+  // Counters & Values:
+  // submitCount - Number of times the form has been submitted
+  // defaultValues - The initial default values provided to the form
+  // Field Tracking Objects:
+  // dirtyFields - Object showing which specific fields have been modified
+  // touchedFields - Object showing which fields have been focused/visited
+  // validatingFields - Object showing which fields are currently being validated
+  // errors - Object containing all current validation errors
+
   const {
     register,
     handleSubmit,
     watch,
     setValue,
+    getValues,
     control,
-    formState: { errors },
+    formState: { errors, dirtyFields, isDirty },
   } = useForm({
     resolver: zodResolver(eventSchema),
     defaultValues: {
       locationType: "physical",
       ticketType: "free",
       capacity: 50,
-      themeColor: "#1e3a8a",
+      themeColor: DEFAULT_COLOR,
       category: "",
       state: "",
       city: "",
@@ -106,23 +131,136 @@ export default function CreateEventPage() {
   const endDate = watch("endDate");
   const coverImage = watch("coverImage");
 
-  const indianStates = useMemo(() => State.getStatesOfCountry("IN"), []);
+  // Auto-save functionality
+  const saveFormData = useCallback(() => {
+    const currentValues = getValues();
+    localStorage.setItem("eventDraft", JSON.stringify(currentValues));
+    toast.success("Draft saved automatically");
+  }, [getValues]);
+
+  const debouncedSave = useCallback(() => {
+    if (autoSaveTimeout) {
+      clearTimeout(autoSaveTimeout);
+    }
+    const timeout = setTimeout(() => {
+      saveFormData();
+    }, 1000); // 3 seconds
+    setAutoSaveTimeout(timeout);
+  }, [autoSaveTimeout, saveFormData]);
+
+  // Watch specific fields individually to prevent infinite loops
+  const watchedFields = [
+    watch("title"),
+    watch("description"),
+    watch("category"),
+    watch("startDate"),
+    watch("endDate"),
+    watch("startTime"),
+    watch("endTime"),
+    watch("locationType"),
+    watch("venue"),
+    watch("address"),
+    watch("city"),
+    watch("state"),
+    watch("capacity"),
+    watch("ticketType"),
+    watch("ticketPrice"),
+    watch("coverImage"),
+    watch("themeColor"),
+  ];
+
+  useEffect(() => {
+    if (isDirty && Object.keys(dirtyFields).length > 0) {
+      debouncedSave();
+    }
+  }, [isDirty, dirtyFields, debouncedSave]);
+
+  // useEffect(() => {
+  //   debouncedSave();
+  // }, watchedFields);
+
+  // Load saved draft on component mount
+  useEffect(() => {
+    const savedDraft = localStorage.getItem("eventDraft");
+    if (savedDraft) {
+      try {
+        const draftData = JSON.parse(savedDraft);
+
+        // Object.keys(draftData).forEach((key) => {
+        //   if (draftData[key] !== undefined) {
+        //     setValue(key, draftData[key]);
+        //   }
+        // });
+
+        // Restore form values with type-safe field names
+        if (draftData.title !== undefined) setValue("title", draftData.title);
+        if (draftData.description !== undefined)
+          setValue("description", draftData.description);
+        if (draftData.category !== undefined)
+          setValue("category", draftData.category);
+        if (draftData.startDate !== undefined)
+          setValue("startDate", draftData.startDate);
+        if (draftData.endDate !== undefined)
+          setValue("endDate", draftData.endDate);
+        if (draftData.startTime !== undefined)
+          setValue("startTime", draftData.startTime);
+        if (draftData.endTime !== undefined)
+          setValue("endTime", draftData.endTime);
+        if (draftData.locationType !== undefined)
+          setValue("locationType", draftData.locationType);
+        if (draftData.venue !== undefined) setValue("venue", draftData.venue);
+        if (draftData.address !== undefined)
+          setValue("address", draftData.address);
+        if (draftData.city !== undefined) setValue("city", draftData.city);
+        if (draftData.state !== undefined) setValue("state", draftData.state);
+        if (draftData.capacity !== undefined)
+          setValue("capacity", draftData.capacity);
+        if (draftData.ticketType !== undefined)
+          setValue("ticketType", draftData.ticketType);
+        if (draftData.ticketPrice !== undefined)
+          setValue("ticketPrice", draftData.ticketPrice);
+        if (draftData.coverImage !== undefined)
+          setValue("coverImage", draftData.coverImage);
+        if (draftData.themeColor !== undefined)
+          setValue("themeColor", draftData.themeColor);
+
+        toast.info("Draft restored");
+      } catch (error) {
+        console.error("Error loading draft:", error);
+      }
+    }
+  }, [setValue]);
+
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (autoSaveTimeout) {
+        clearTimeout(autoSaveTimeout);
+      }
+    };
+  }, [autoSaveTimeout]);
+
+  // const tunisiaStates = useMemo(() => State.getStatesOfCountry("IN"), []);
+  const tunisiaStates = useMemo(() => State.getStatesOfCountry("TN"), []);
   const cities = useMemo(() => {
     if (!selectedState) return [];
-    const st = indianStates.find((s) => s.name === selectedState);
+    const st = tunisiaStates.find((s) => s.name === selectedState);
     if (!st) return [];
-    return City.getCitiesOfState("IN", st.isoCode);
-  }, [selectedState, indianStates]);
+    return City.getCitiesOfState("TN", st.isoCode);
+  }, [selectedState, tunisiaStates]);
 
   // Color presets - show all for Pro, only default for Free
   const colorPresets = [
-    "#1e3a8a", // Default color (always available)
-    ...(hasPro ? ["#4c1d95", "#065f46", "#92400e", "#7f1d1d", "#831843"] : []),
+    DEFAULT_COLOR, // Default color (always available)
+    // ...(hasPro ? ["#4c1d95", "#065f46", "#92400e", "#7f1d1d", "#831843"] : []),
+    ...(hasPro
+      ? ["#4c1d95", "#065f46", "#080d50ff", "#7f1d1d", "#831843"]
+      : []),
   ];
 
   const handleColorClick = (color) => {
     // If not default color and user doesn't have Pro
-    if (color !== "#1e3a8a" && !hasPro) {
+    if (color !== DEFAULT_COLOR && !hasPro) {
       setUpgradeReason("color");
       setShowUpgradeModal(true);
       return;
@@ -160,7 +298,7 @@ export default function CreateEventPage() {
       }
 
       // Check if trying to use custom color without Pro
-      if (data.themeColor !== "#1e3a8a" && !hasPro) {
+      if (data.themeColor !== DEFAULT_COLOR && !hasPro) {
         setUpgradeReason("color");
         setShowUpgradeModal(true);
         return;
@@ -179,7 +317,7 @@ export default function CreateEventPage() {
         address: data.address || undefined,
         city: data.city,
         state: data.state || undefined,
-        country: "India",
+        country: "Tunisia",
         capacity: data.capacity,
         ticketType: data.ticketType,
         ticketPrice: data.ticketPrice || undefined,
@@ -189,6 +327,7 @@ export default function CreateEventPage() {
       });
 
       toast.success("Event created successfully! 🎉");
+      localStorage.removeItem("eventDraft"); // Clear draft after successful creation
       router.push("/my-events");
     } catch (error) {
       toast.error(error.message || "Failed to create event");
@@ -206,7 +345,7 @@ export default function CreateEventPage() {
 
   return (
     <div
-      className="min-h-screen transition-colors duration-300 px-6 py-8 -mt-6 md:-mt-16 lg:-mt-5 lg:rounded-md"
+      className="min-h-screen z-50 rounded-xl transition-colors duration-300 px-6 py-8 -mt-6 md:-mt-16 lg:-mt-5 lg:rounded-md"
       style={{ backgroundColor: themeColor }}
     >
       {/* Header */}
@@ -261,7 +400,7 @@ export default function CreateEventPage() {
                   key={color}
                   type="button"
                   className={`w-10 h-10 rounded-full border-2 transition-all ${
-                    !hasPro && color !== "#1e3a8a"
+                    !hasPro && color !== DEFAULT_COLOR
                       ? "opacity-40 cursor-not-allowed"
                       : "hover:scale-110"
                   }`}
@@ -271,7 +410,7 @@ export default function CreateEventPage() {
                   }}
                   onClick={() => handleColorClick(color)}
                   title={
-                    !hasPro && color !== "#1e3a8a"
+                    !hasPro && color !== DEFAULT_COLOR
                       ? "Upgrade to Pro for custom colors"
                       : ""
                   }
@@ -434,7 +573,7 @@ export default function CreateEventPage() {
                       <SelectValue placeholder="Select state" />
                     </SelectTrigger>
                     <SelectContent>
-                      {indianStates.map((s) => (
+                      {tunisiaStates.map((s) => (
                         <SelectItem key={s.isoCode} value={s.name}>
                           {s.name}
                         </SelectItem>
@@ -528,7 +667,8 @@ export default function CreateEventPage() {
             {ticketType === "paid" && (
               <Input
                 type="number"
-                placeholder="Ticket price ₹"
+                // placeholder="Ticket price ₹"
+                placeholder="Ticket price $"
                 {...register("ticketPrice", { valueAsNumber: true })}
               />
             )}

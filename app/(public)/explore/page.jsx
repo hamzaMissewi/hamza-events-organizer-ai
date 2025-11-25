@@ -93,7 +93,7 @@ export default function ExplorePage() {
         <h1 className="text-5xl md:text-6xl font-bold mb-4">Discover Events</h1>
         <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
           Explore featured events, find what&apos;s happening locally, or browse
-          events across India
+          events across Tunisia
         </p>
       </div>
 
@@ -210,7 +210,7 @@ export default function ExplorePage() {
               className="py-2 group cursor-pointer hover:shadow-lg transition-all hover:border-purple-500/50"
               onClick={() => handleCategoryClick(category.id)}
             >
-              <CardContent className="px-3 sm:p-6 flex items-center gap-3">
+              <CardContent className="p-3 sm:p-4 flex items-center gap-1 md:gap-2 xl:gap-3">
                 <div className="text-3xl sm:text-4xl">{category.icon}</div>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-semibold mb-1 group-hover:text-purple-400 transition-colors">
@@ -230,7 +230,7 @@ export default function ExplorePage() {
       {popularEvents && popularEvents.length > 0 && (
         <div className="mb-16">
           <div className="mb-6">
-            <h2 className="text-3xl font-bold mb-1">Popular Across India</h2>
+            <h2 className="text-3xl font-bold mb-1">Popular Across Tunisia</h2>
             <p className="text-muted-foreground">Trending events nationwide</p>
           </div>
 
